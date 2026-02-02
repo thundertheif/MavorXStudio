@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings | Mavor Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></script>
+<style>
+body { font-family: 'Inter', sans-serif; background:#050008; color:#fff; margin:0; }
+button { cursor:pointer; }
+#settingsModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:9999; }
+#settingsModal .modal-content { background:#0a0a1c; padding:32px; border-radius:20px; width:90%; max-width:500px; overflow-y:auto; max-height:90vh; }
+input, select { width:100%; margin:8px 0; padding:10px; border-radius:12px; border:1px solid #ffeb3b; background:#000; color:#fff; }
+button.save { background:#ffeb3b; color:#000; }
+button.close { background:#333; color:#fff; margin-left:8px; }
+</style>
+</head>
+<body>
+
+<h1 style="text-align:center; margin-top:40px;">Settings Page</h1>
+<div style="text-align:center; margin:20px;">
+  <button onclick="openSettings()" class="save px-4 py-2 rounded">Open Settings Modal</button>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div id="settingsModal">
+  <div class="modal-content">
+    <h2 style="color:#ffeb3b;">Settings</h2>
+
+    <!-- APPEARANCE -->
+    <div>
+      <h3>Appearance</h3>
+      <label><input type="checkbox" id="darkModeToggle" checked> Dark Mode</label><br>
+      <label><input type="checkbox" id="reduceMotion"> Reduce Animations</label>
+    </div>
+
+    <!-- WEBSITE EFFECTS -->
+    <div>
+      <h3>Website Effects</h3>
+      <label><input type="checkbox" id="bgVideoToggle" checked> Background Video</label><br>
+      <label><input type="checkbox" id="particlesToggle" checked> Particle Animation</label>
+    </div>
+
+    <!-- LANGUAGE -->
+    <div>
+      <h3>Language</h3>
+      <select>
+        <option>English</option>
+        <option>Hindi</option>
+        <option>French</option>
+        <option>Arabic</option>
+      </select>
+    </div>
+
+    <!-- ACCOUNT -->
+    <div>
+      <h3>Account</h3>
+      <button class="save w-full mt-2">View Profile</button>
+      <button class="close w-full mt-2">Logout</button>
+    </div>
+
+    <!-- CLOSE BUTTON -->
+    <div style="text-align:right; margin-top:16px;">
+      <button class="close" onclick="closeSettings()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+console.log("✅ settings.html script loaded");
+
+// open/close modal
+function openSettings() {
+  const modal = document.getElementById("settingsModal");
+  if(!modal) return;
+  modal.style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+function closeSettings() {
+  const modal = document.getElementById("settingsModal");
+  if(!modal) return;
+  modal.style.display = "none";
+  document.body.style.overflow = "auto";
+}
+</script>
+
+</body>
+</html>

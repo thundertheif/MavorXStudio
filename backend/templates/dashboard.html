@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Dashboard | Mavor Studio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<style>
+  .gradient-text {
+    background: linear-gradient(45deg,#ffeb3b,#ff9800,#f44336);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .card {
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(255,235,59,0.3);
+  }
+  /* Chat Box Scroll */
+  #chatBox {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 1rem;
+    background: rgba(255,255,255,0.05);
+    border-radius: 1rem;
+  }
+</style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen font-sans">
+
+<!-- HEADER -->
+<header class="flex justify-between items-center py-6 px-10 bg-black/70 backdrop-blur-md rounded-b-xl mb-10">
+  <h1 class="text-3xl font-bold gradient-text">Mavor Studio AI Dashboard</h1>
+  <nav class="space-x-6">
+    <a href="/" class="hover:text-yellow-400 transition">Dashboard</a>
+    <a href="/upload" class="hover:text-yellow-400 transition">Upload</a>
+    <a href="#" class="hover:text-yellow-400 transition">AI Chat</a>
+    <a href="#" class="hover:text-yellow-400 transition">Analytics</a>
+  </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="text-center mb-12">
+  <h2 class="text-5xl font-extrabold gradient-text mb-4">Welcome to your AI Tools</h2>
+  <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+    Upload files, analyze with AI, generate PDF reports, chat with AI, and get actionable insights instantly.
+  </p>
+</section>
+
+<!-- DASHBOARD CARDS -->
+<section class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 mb-12 px-4">
+  <a href="/upload" class="card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+    <i class="fas fa-upload text-yellow-400 text-4xl mb-4"></i>
+    <h3 class="text-xl font-bold mb-2">Upload & Analyze</h3>
+    <p>Upload your documents and get AI-powered analysis in seconds.</p>
+  </a>
+
+  <a href="#aiChatSection" class="card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+    <i class="fas fa-robot text-yellow-400 text-4xl mb-4"></i>
+    <h3 class="text-xl font-bold mb-2">AI Chat</h3>
+    <p>Ask questions or summarize data directly from the dashboard.</p>
+  </a>
+
+  <a href="#" class="card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+    <i class="fas fa-file-pdf text-yellow-400 text-4xl mb-4"></i>
+    <h3 class="text-xl font-bold mb-2">Reports & Downloads</h3>
+    <p>View recent AI reports and download PDFs for sharing or record keeping.</p>
+  </a>
+</section>
+
+<!-- AI CHAT SECTION -->
+<section id="aiChatSection" class="max-w-4xl mx-auto mb-12 px-4">
+  <h3 class="text-3xl font-bold gradient-text mb-6 text-center">AI Assistant Chat</h3>
+  <div class="bg-gray-800 p-6 rounded-xl">
+    <div id="chatBox"></div>
+    <div class="flex gap-2 mt-4">
+      <input id="userInput" type="text" placeholder="Ask the AI something..."
+             class="flex-1 px-4 py-3 rounded-xl bg-black/60 border border-white/20 focus:outline-none">
+      <select id="modelSelect" class="px-3 py-3 rounded-xl bg-black/60 border border-white/20 text-white">
+        <option value="openai">OpenAI GPT</option>
+        <option value="claude">Claude AI</option>
+      </select>
+      <button onclick="sendMessage()" class="px-6 py-3 bg-yellow-400 text-black font-bold rounded-xl hover:bg-yellow-300">
+        Send
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- RECENT REPORTS -->
+<section class="max-w-6xl mx-auto px-4 mb-12">
+  <h3 class="text-2xl font-bold gradient-text mb-6">Recent Reports</h3>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="bg-gray-800 p-4 rounded-xl card">
+      <h4 class="font-bold mb-2">Report #1</h4>
+      <p class="text-gray-300 mb-2">Generated: 31 Jan 2026</p>
+      <a href="#" class="inline-block px-4 py-2 bg-yellow-400 text-black font-bold rounded hover:bg-yellow-300">Download PDF</a>
+    </div>
+    <div class="bg-gray-800 p-4 rounded-xl card">
+      <h4 class="font-bold mb-2">Report #2</h4>
+      <p class="text-gray-300 mb-2">Generated: 30 Jan 2026</p>
+      <a href="#" class="inline-block px-4 py-2 bg-yellow-400 text-black font-bold rounded hover:bg-yellow-300">Download PDF</a>
+    </div>
+    <div class="bg-gray-800 p-4 rounded-xl card">
+      <h4 class="font-bold mb-2">Report #3</h4>
+      <p class="text-gray-300 mb-2">Generated: 29 Jan 2026</p>
+      <a href="#" class="inline-block px-4 py-2 bg-yellow-400 text-black font-bold rounded hover:bg-yellow-300">Download PDF</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="text-center py-12 bg-black/70 backdrop-blur-md rounded-xl mx-4 md:mx-20 mb-12">
+  <h2 class="text-4xl font-bold gradient-text mb-4">Ready to Harness AI?</h2>
+  <p class="text-gray-300 mb-6">Upload your files, chat with AI, and get actionable insights immediately.</p>
+  <a href="/upload" class="px-8 py-4 bg-yellow-400 text-black font-bold rounded-xl hover:bg-yellow-300 transition">Start Now 🚀</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center py-6 text-gray-400">
+  <p>© 2026 Mavor Studio. All rights reserved.</p>
+</footer>
+
+<!-- AI CHAT SCRIPT -->
+<script>
+const chatBox = document.getElementById("chatBox");
+
+async function sendMessage() {
+  const input = document.getElementById("userInput");
+  const model = document.getElementById("modelSelect").value;
+  const msg = input.value.trim();
+  if(!msg) return;
+
+  // Display user message
+  chatBox.innerHTML += `
+    <div class="text-right mb-2">
+      <span class="inline-block bg-yellow-400 text-black px-4 py-2 rounded-xl">${msg}</span>
+    </div>
+  `;
+  input.value = "";
+  chatBox.scrollTop = chatBox.scrollHeight;
+
+  // Fetch AI response from backend
+  try {
+    const res = await fetch("/ai/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: msg, model: model })
+    });
+    const data = await res.json();
+    const reply = data.reply || "⚠ Error: No response from AI.";
+
+    // Display AI response
+    chatBox.innerHTML += `
+      <div class="text-left mb-2">
+        <span class="inline-block bg-white/10 px-4 py-2 rounded-xl">🤖 ${reply}</span>
+      </div>
+    `;
+    chatBox.scrollTop = chatBox.scrollHeight;
+  } catch(err) {
+    chatBox.innerHTML += `
+      <div class="text-left mb-2">
+        <span class="inline-block bg-red-600 px-4 py-2 rounded-xl">⚠ Error: Could not connect to AI</span>
+      </div>
+    `;
+    chatBox.scrollTop = chatBox.scrollHeight;
+    console.error(err);
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | Signup – PRANAVADHI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at top, #1a0028, #050008);
+}
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center text-white">
+
+<div class="bg-black/80 border border-yellow-400/30 rounded-2xl w-[95%] max-w-md p-8">
+
+  <!-- TABS -->
+  <div class="flex justify-center gap-8 mb-6">
+    <button id="loginTab" class="text-yellow-300 font-bold">Login</button>
+    <button id="signupTab" class="text-gray-400">Signup</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginBox">
+    <input id="loginEmail" type="email" placeholder="Email"
+      class="w-full mb-4 px-4 py-3 rounded bg-black border border-gray-600">
+
+    <input id="loginPassword" type="password" placeholder="Password"
+      class="w-full mb-4 px-4 py-3 rounded bg-black border border-gray-600">
+
+    <button onclick="loginEmail()"
+      class="w-full py-3 bg-yellow-400 text-black font-bold rounded-xl">
+      Login
+    </button>
+
+    <button onclick="googleLogin()"
+      class="w-full mt-4 py-3 border border-yellow-400 text-yellow-300 rounded-xl">
+      Login with Google
+    </button>
+  </div>
+
+  <!-- SIGNUP -->
+  <div id="signupBox" class="hidden">
+    <input id="signupEmail" type="email" placeholder="Email"
+      class="w-full mb-4 px-4 py-3 rounded bg-black border border-gray-600">
+
+    <input id="signupPassword" type="password" placeholder="Password"
+      class="w-full mb-4 px-4 py-3 rounded bg-black border border-gray-600">
+
+    <button onclick="signupEmail()"
+      class="w-full py-3 bg-yellow-400 text-black font-bold rounded-xl">
+      Signup
+    </button>
+  </div>
+
+</div>
+
+<!-- TAB SWITCH SCRIPT -->
+<script>
+const loginTab = document.getElementById("loginTab");
+const signupTab = document.getElementById("signupTab");
+const loginBox = document.getElementById("loginBox");
+const signupBox = document.getElementById("signupBox");
+
+loginTab.onclick = () => {
+  loginBox.classList.remove("hidden");
+  signupBox.classList.add("hidden");
+  loginTab.classList.add("text-yellow-300");
+  signupTab.classList.remove("text-yellow-300");
+};
+
+signupTab.onclick = () => {
+  signupBox.classList.remove("hidden");
+  loginBox.classList.add("hidden");
+  signupTab.classList.add("text-yellow-300");
+  loginTab.classList.remove("text-yellow-300");
+};
+
+// Auto-open signup if URL has #signup
+if (window.location.hash === "#signup") signupTab.click();
+</script>
+
+<script type="module" src="firebase-auth.js"></script>
+</body>
+</html>

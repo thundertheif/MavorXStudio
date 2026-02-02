@@ -1,0 +1,14 @@
+# secrets
+.env
+*.env
+
+# python
+__pycache__/
+*.pyc
+
+# ide
+.idea/
+
+# temp git folders
+git-clean/
+MavorXStudio.git/

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Mavor Studio | Web Development Services</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="High-performance, secure & scalable web development services by Mavor Studio. Build. Secure. Scale.">
+
+<!-- SEO / OG -->
+<meta property="og:title" content="Web Development Services | Mavor Studio">
+<meta property="og:description" content="Modern, scalable & high-performance web solutions tailored for your business.">
+<meta property="og:type" content="website">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ========== BASE ========== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#050914;color:#fff;overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:-1}
+
+/* ========== HERO ========== */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  padding:40px 20px;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at top,#0b1d3a,#050914),
+    linear-gradient(120deg,rgba(255,156,26,.18),rgba(0,198,255,.18));
+}
+.hero-content{max-width:900px;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+
+.hero h1{
+  font-size:3.8rem;
+  background:linear-gradient(90deg,#ff9c1a,#ff6a00);
+  -webkit-background-clip:text;
+  color:transparent;
+  text-shadow:0 0 30px rgba(255,156,26,.7);
+}
+.hero h2{font-size:1.9rem;color:#dbe7ff;margin:15px 0 25px}
+.hero p{color:#cbd5ff;margin-bottom:40px}
+/* ========== HERO VISUAL LAYER ========== */
+.hero{
+  overflow:hidden;
+}
+
+.hero-visuals{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+}
+
+/* Ensure text is above everything */
+.hero-content{
+  position:relative;
+  z-index:3;
+}
+
+/* ========== WAVES ========== */
+.wave{
+  position:absolute;
+  width:200%;
+  height:200%;
+  left:-50%;
+  top:30%;
+  background:radial-gradient(
+    circle at center,
+    rgba(0,198,255,.18),
+    rgba(255,156,26,.12),
+    transparent 70%
+  );
+  opacity:.6;
+  animation:waveMove 18s linear infinite;
+}
+
+.wave.w2{
+  top:45%;
+  animation-duration:26s;
+  opacity:.35;
+  background:radial-gradient(
+    circle at center,
+    rgba(255,156,26,.18),
+    rgba(0,198,255,.12),
+    transparent 70%
+  );
+}
+
+@keyframes waveMove{
+  0%{transform:rotate(0deg) translateX(0)}
+  100%{transform:rotate(360deg) translateX(0)}
+}
+
+/* ========== GLOW ORBS ========== */
+.glow{
+  position:absolute;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.6;
+  animation:floatGlow 14s ease-in-out infinite;
+}
+
+.g1{background:#00c6ff;top:10%;left:15%}
+.g2{background:#ff9c1a;bottom:10%;right:15%;animation-delay:4s}
+.g3{background:#6a5cff;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:8s}
+
+@keyframes floatGlow{
+  0%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-40px) scale(1.15)}
+  100%{transform:translateY(0) scale(1)}
+}
+
+/* ========== BUTTON ========== */
+.btn{
+  padding:14px 36px;
+  border-radius:30px;
+  background:linear-gradient(90deg,#ff9c1a,#ff6a00);
+  color:#000;
+  font-weight:600;
+  text-decoration:none;
+  box-shadow:0 0 30px rgba(255,156,26,.7);
+  transition:.3s;
+}
+.btn:hover{transform:translateY(-5px) scale(1.05);box-shadow:0 0 50px rgba(255,156,26,.9)}
+
+/* ========== SECTIONS ========== */
+section{padding:90px 20px;max-width:1200px;margin:auto}
+section h3{
+  text-align:center;
+  font-size:2.6rem;
+  color:#ffb74d;
+  margin-bottom:60px;
+  text-shadow:0 0 20px rgba(255,183,77,.6);
+}
+
+/* ========== SERVICES ========== */
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+.service-box{
+  background:rgba(255,255,255,.05);
+  border-radius:22px;
+  padding:40px 30px;
+  border:1px solid rgba(255,255,255,.12);
+  text-align:center;
+  transition:.4s;
+}
+.service-box:hover{
+  transform:translateY(-12px);
+  box-shadow:0 0 45px rgba(0,198,255,.45);
+}
+.icon{
+  width:70px;height:70px;margin:0 auto 20px;
+  display:flex;align-items:center;justify-content:center;
+}
+.icon svg{width:48px;height:48px;fill:#fff}
+.glow-orange svg{filter:drop-shadow(0 0 18px #ff9c1a) drop-shadow(0 0 35px #ff6a00)}
+.glow-blue svg{filter:drop-shadow(0 0 18px #00c6ff) drop-shadow(0 0 35px #009dff)}
+.service-box h4{color:#00c6ff;font-size:1.5rem;margin-bottom:12px}
+.service-box p{color:#d0dcff;font-size:.95rem}
+
+/* ========== FEATURES / CARDS ========== */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+.card{
+  background:rgba(0,0,0,.35);
+  padding:35px;
+  border-radius:24px;
+  border:1px solid rgba(255,255,255,.1);
+  transition:.4s;
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 40px rgba(255,183,77,.35);
+}
+
+/* ========== CODE BOX ========== */
+/* ========== CODE SECTION (UPGRADED) ========== */
+.code-section{
+  text-align:center;
+}
+
+.code-wrapper{
+  display:flex;
+  justify-content:center;
+  margin-top:40px;
+}
+
+/* Glass + glow code box */
+.code-box{
+  width:70%;
+  max-width:820px;
+  height:220px;
+  background:rgba(10,10,28,.85);
+  backdrop-filter: blur(10px);
+  border-radius:18px;
+  padding:22px;
+  overflow:hidden;
+  position:relative;
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:
+    0 0 25px rgba(0,198,255,.25),
+    inset 0 0 20px rgba(255,255,255,.05);
+}
+
+/* Animated glowing border */
+.code-box::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background:linear-gradient(120deg,#00c6ff,#ff9c1a,#00c6ff);
+  background-size:300% 300%;
+  animation:codeGlow 6s linear infinite;
+  z-index:-1;
+  border-radius:20px;
+}
+
+@keyframes codeGlow{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Code scroll */
+.code-content{
+  display:flex;
+  flex-direction:column;
+  animation:scrollCode 12s linear infinite;
+  font-family:monospace;
+}
+
+/* Pause on hover */
+.code-box:hover .code-content{
+  animation-play-state: paused;
+}
+
+.code-line{
+  color:#9fdcff;
+  font-size:.95rem;
+  padding:4px 0;
+  text-align:left;
+}
+
+@keyframes scrollCode{
+  0%{transform:translateY(0)}
+  100%{transform:translateY(-50%)}
+}
+
+/* ========== CTA ========== */
+.cta{
+  background:linear-gradient(120deg,#ff9c1a,#ff6a00);
+  text-align:center;
+  border-radius:30px;
+  padding:80px 20px;
+  color:#000;
+  box-shadow:0 0 70px rgba(255,156,26,.85);
+}
+
+/* ========== FOOTER ========== */
+footer{text-align:center;padding:40px 20px;color:#9fb4ff}
+footer strong{color:#ffb74d}
+
+/* ========== SCROLL REVEAL ========== */
+.reveal{opacity:0;transform:translateY(40px);transition:1s ease}
+.reveal.active{opacity:1;transform:none}
+
+@media(max-width:768px){
+.hero h1{font-size:2.6rem}
+.hero h2{font-size:1.4rem}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- HERO -->
+<!-- HERO ANIMATIONS -->
+<div class="hero">
+  <!-- HERO ANIMATIONS -->
+  <div class="hero-visuals">
+    <span class="glow g1"></span>
+    <span class="glow g2"></span>
+    <span class="glow g3"></span>
+
+    <!-- WAVES -->
+    <div class="wave w1"></div>
+    <div class="wave w2"></div>
+  </div>
+
+  <div class="hero-content">
+    <h1>Web Development</h1>
+    <h2>Services</h2>
+    <p>We build secure, scalable & high-performance web solutions.</p>
+    <a href="#services" class="btn">Get Started</a>
+  </div>
+</div>
+<!-- IMAGE -->
+    <div class="hero-image">
+      <img src="web image.png" alt="Web Development Services Illustration">
+    </div>
+
+<!-- SERVICES -->
+<section id="services">
+<h3 class="reveal">What We Do</h3>
+<div class="services">
+  <div class="service-box reveal">
+    <div class="icon glow-orange">
+      <svg viewBox="0 0 24 24"><path d="M12 2c3.5 2.5 6 6 6 10l-3 3-3-3-3 3-3-3c0-4 2.5-7.5 6-10z"/></svg>
+    </div>
+    <h4>Build</h4><p>Modern, responsive web applications.</p>
+  </div>
+  <div class="service-box reveal">
+    <div class="icon glow-blue">
+      <svg viewBox="0 0 24 24"><path d="M6 10V8a6 6 0 0 1 12 0v2h1v12H5V10h1z"/></svg>
+    </div>
+    <h4>Secure</h4><p>Enterprise-grade security & protection.</p>
+  </div>
+  <div class="service-box reveal">
+    <div class="icon glow-blue">
+      <svg viewBox="0 0 24 24"><path d="M19 18H6a4 4 0 0 1 0-8 5 5 0 0 1 9-2 4 4 0 0 1 4 4 3 3 0 0 1 0 6z"/></svg>
+    </div>
+    <h4>Scale</h4><p>Cloud-ready scalable architecture.</p>
+  </div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section>
+<h3 class="reveal">Why Mavor Studio</h3>
+<div class="cards">
+  <div class="card reveal"><h4>High Performance</h4><p>Fast load times & optimized code.</p></div>
+  <div class="card reveal"><h4>Secure Systems</h4><p>Security-first development.</p></div>
+  <div class="card reveal"><h4>Responsive Design</h4><p>Perfect on all devices.</p></div>
+</div>
+</section>
+
+<!-- CODE -->
+<section class="code-section">
+ <h3 class="reveal">Behind the Code</h3>
+<p style="text-align:center;color:#9fb4ff;margin-top:-35px;margin-bottom:30px">
+  A glimpse of how we build scalable systems
+</p>
+<p><strong>Build • Secure • Scale</strong></p>
+  <div class="code-wrapper reveal">
+    <div class="code-box">
+      <div class="code-content">
+        <div class="code-line">const express = require('express');</div>
+        <div class="code-line">app.get('/api/data', ()=>{})</div>
+        <div class="code-line">console.log('Server running...')</div>
+        <div class="code-line">const express = require('express');</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta reveal">
+<h3>Mavor Studio</h3>
+<a href="#" class="btn">Start Your Project 🚀</a>
+<a href="../index.html" class="text-yellow-400 underline hover:text-yellow-300">← Back to Home</a>
+</section>
+
+<footer>© 2026 <strong>Mavor Studio</strong>. All rights reserved.</footer>
+
+<!-- PARTICLES -->
+<script>
+const canvas=document.getElementById("particles"),ctx=canvas.getContext("2d");
+let w,h,p=[];
+function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight}
+addEventListener("resize",resize);resize();
+for(let i=0;i<120;i++)p.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+1,dx:(Math.random()-.5)*.5,dy:(Math.random()-.5)*.5});
+(function animate(){
+ctx.clearRect(0,0,w,h);
+p.forEach(a=>{
+ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);
+ctx.fillStyle="rgba(0,198,255,.7)";ctx.fill();
+a.x+=a.dx;a.y+=a.dy;
+if(a.x<0||a.x>w)a.dx*=-1;if(a.y<0||a.y>h)a.dy*=-1;
+});requestAnimationFrame(animate)})();
+</script>
+
+<!-- SCROLL REVEAL -->
+<script>
+const r=document.querySelectorAll(".reveal");
+const o=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add("active")),{threshold:.2});
+r.forEach(el=>o.observe(el));
+</script>
+
+</body>
+</html>

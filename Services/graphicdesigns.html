@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Graphic Design Services | Mavor Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- AOS Library for scroll animations -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+<style>
+body {
+  background: linear-gradient(135deg, #050008, #1a001f);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+}
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 25px 45px rgba(255, 255, 255, 0.1);
+}
+.card img {
+  transition: transform 0.3s ease;
+}
+.card img:hover {
+  transform: rotate(-5deg) scale(1.1);
+}
+.gradient-text {
+  background: linear-gradient(45deg, #ffeb3b, #ff9800, #f44336);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.btn-gradient {
+  background: linear-gradient(90deg, #ff9800, #f44336);
+  color: #fff;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.btn-gradient:hover {
+  background: linear-gradient(90deg, #f44336, #ff9800);
+  transform: scale(1.05);
+}
+.portfolio-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.portfolio-item img {
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+.portfolio-item:hover img {
+  transform: scale(1.1);
+  filter: brightness(0.7);
+}
+.portfolio-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.portfolio-item:hover .portfolio-overlay {
+  opacity: 1;
+}
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<main>
+
+<!-- HERO -->
+<section class="py-32 text-center px-6" data-aos="fade-up">
+  <h1 class="text-6xl md:text-7xl font-extrabold gradient-text mb-6">Bring Your Ideas to Life</h1>
+  <p class="text-gray-300 text-lg md:text-xl max-w-3xl mx-auto mb-8">
+    Stunning graphic, digital & animated designs that elevate your brand and captivate your audience.
+  </p>
+  <a href="#contact" class="btn-gradient inline-block px-8 py-4 rounded-xl font-bold text-lg">
+    Start a Project 🚀
+  </a>
+</section>
+
+<!-- SERVICES -->
+<section class="py-24 px-6 max-w-7xl mx-auto">
+  <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center gradient-text" data-aos="fade-up">Our Graphic Design Services</h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
+    <div class="card text-center" data-aos="fade-up" data-aos-delay="100">
+      <img src="/assets/images/brandidentity.png"
+     alt="Branding & Identity Design"
+     class="w-100 h-100 mb-5 mx-auto" loading="lazy">
+      <h3 class="text-2xl font-semibold mb-2">Branding & Identity</h3>
+      <p class="text-gray-300">Logos, brand kits, visual identity systems.</p>
+    </div>
+
+    <div class="card text-center" data-aos="fade-up" data-aos-delay="200">
+     <img src="/assets/images/marketing-creatives.png"
+     alt="Marketing Creatives Design"
+     class="w-100 h-100 mb-5 mx-auto" loading="lazy">
+      <h3 class="text-2xl font-semibold mb-2">Marketing Creatives</h3>
+      <p class="text-gray-300">Posters, flyers, social media ads & banners.</p>
+    </div>
+
+    <div class="card text-center" data-aos="fade-up" data-aos-delay="300">
+      <img src="/assets/images/Animated Designs.png">
+      <h3 class="text-2xl font-semibold mb-2">Animated Designs</h3>
+      <p class="text-gray-300">Motion graphics, reels, promo animations.</p>
+    </div>
+
+    <div class="card text-center" data-aos="fade-up" data-aos-delay="400">
+      <img src="/assets/images/Packaging designs.png">
+      <h3 class="text-2xl font-semibold mb-2">Packaging Design</h3>
+      <p class="text-gray-300">Product packaging & label designs.</p>
+    </div>
+
+    <div class="card text-center" data-aos="fade-up" data-aos-delay="500">
+      <img src="/assets/images/Print designs.png">
+      <h3 class="text-2xl font-semibold mb-2">Print Designs</h3>
+      <p class="text-gray-300">Brochures, visiting cards, catalogs.</p>
+    </div>
+
+    <div class="card text-center" data-aos="fade-up" data-aos-delay="600">
+      <img src="/assets/images/Digital Graphics.png">
+      <h3 class="text-2xl font-semibold mb-2">Digital Graphics</h3>
+      <p class="text-gray-300">Website graphics, UI assets & creatives.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN TOOLS -->
+<section class="py-24 px-6 max-w-7xl mx-auto text-center">
+  <h2 class="text-4xl md:text-5xl font-bold mb-12 gradient-text" data-aos="fade-up">Design Tools We Use</h2>
+
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-8 items-center justify-items-center">
+    <div class="card flex flex-col items-center" data-aos="zoom-in">
+      <img src="/assets/FIGMA.JPG" alt="Figma Logo">
+      <h3 class="text-lg font-semibold">Figma</h3>
+      <p class="text-gray-300 text-sm">UI/UX Design</p>
+    </div>
+
+    <div class="card flex flex-col items-center" data-aos="zoom-in" data-aos-delay="100">
+      <img src="/assets/adobeXD.JPG" alt="Adobe XD Logo" class="w-16 h-16 mb-3" loading="lazy">
+      <h3 class="text-lg font-semibold">Adobe XD</h3>
+      <p class="text-gray-300 text-sm">Prototyping</p>
+    </div>
+
+    <div class="card flex flex-col items-center" data-aos="zoom-in" data-aos-delay="200">
+      <img src="/assets/WIX%20STUDIO.JPG" alt="Wix Studio Logo" class="w-16 h-16 mb-3" loading="lazy">
+      <h3 class="text-lg font-semibold">Wix Studio</h3>
+      <p class="text-gray-300 text-sm">Web Design</p>
+    </div>
+
+    <div class="card flex flex-col items-center" data-aos="zoom-in" data-aos-delay="300">
+      <img src="/assets/Photoshop.JPG" alt="Photoshop Logo" class="w-16 h-16 mb-3" loading="lazy">
+      <h3 class="text-lg font-semibold">Photoshop</h3>
+      <p class="text-gray-300 text-sm">Image Editing</p>
+    </div>
+
+    <div class="card flex flex-col items-center" data-aos="zoom-in" data-aos-delay="400">
+      <img src="/assets/adobe%20firefly.JPG" alt="adobe firefly Logo" class="w-16 h-16 mb-3" loading="lazy">
+      <h3 class="text-lg font-semibold">adobe firefly</h3>
+      <p class="text-gray-300 text-sm">Vector Graphics</p>
+    </div>
+
+    <div class="card flex flex-col items-center" data-aos="zoom-in" data-aos-delay="500">
+      <img src="/assets/invision%20logo.JPG" alt="InVision Logo" class="w-16 h-16 mb-3" loading="lazy">
+      <h3 class="text-lg font-semibold">InVision</h3>
+      <p class="text-gray-300 text-sm">Prototyping</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO GALLERY -->
+<section class="py-24 px-6 max-w-7xl mx-auto">
+  <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center gradient-text" data-aos="fade-up">Portfolio Gallery</h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+    <div class="portfolio-item" data-aos="fade-up">
+      <img src="/assets/brandingprojectportfolio image.png" alt="Branding Project Portfolio Image" class="w-full h-64 object-cover" loading="lazy">
+      <div class="portfolio-overlay">
+        <h3 class="text-xl font-bold mb-2">Branding Project</h3>
+        <p>Logo & Identity Design</p>
+      </div>
+    </div>
+
+    <div class="portfolio-item" data-aos="fade-up" data-aos-delay="100">
+      <img src="/assets/socialmediaadsportfolioimage.png" alt="Social Media Ads Portfolio Image" class="w-full h-64 object-cover" loading="lazy">
+      <div class="portfolio-overlay">
+        <h3 class="text-xl font-bold mb-2">Social Media Ads</h3>
+        <p>Marketing Creative Design</p>
+      </div>
+    </div>
+
+    <div class="portfolio-item" data-aos="fade-up" data-aos-delay="200">
+      <img src="/assets/productportfolioimage.png" alt="Product Packaging Portfolio Image" class="w-full h-64 object-cover" loading="lazy">
+      <div class="portfolio-overlay">
+        <h3 class="text-xl font-bold mb-2">Product Packaging</h3>
+        <p>Packaging Design</p>
+      </div>
+    </div>
+
+    <div class="portfolio-item" data-aos="fade-up" data-aos-delay="300">
+      <img src="/assets/websitegraphicsportfolioimage.png" alt="Website Graphics Portfolio Image" class="w-full h-64 object-cover" loading="lazy">
+      <div class="portfolio-overlay">
+        <h3 class="text-xl font-bold mb-2">Website Graphics</h3>
+        <p>Digital UI/UX Design</p>
+      </div>
+    </div>
+
+    <div class="portfolio-item" data-aos="fade-up" data-aos-delay="400">
+      <img src="/assets/AnimatedVideoMotion Graphicsportfolioimage.png" alt="Animated Video Portfolio Image" class="w-full h-64 object-cover" loading="lazy">
+      <div class="portfolio-overlay">
+        <h3 class="text-xl font-bold mb-2">Animated Video</h3>
+        <p>Motion Graphics</p>
+      </div>
+    </div>
+
+    <div class="portfolio-item" data-aos="fade-up" data-aos-delay="500">
+      <img src="/assets/printcatalogbrochuredesignportfolioimage.png" alt="Print Catalog Portfolio Image" class="w-full h-64 object-cover" loading="lazy">
+      <div class="portfolio-overlay">
+        <h3 class="text-xl font-bold mb-2">Print Catalog</h3>
+        <p>Brochure Design</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-24 text-center bg-gradient-to-tr from-black/80 via-purple-900/50 to-black/80" data-aos="fade-up">
+  <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Ready to Start Your Project?</h2>
+  <p class="text-gray-300 mb-8 text-lg md:text-xl">Let’s build stunning visuals that elevate your brand.</p>
+
+  <a href="#contact" class="btn-gradient inline-block px-10 py-4 rounded-xl font-bold text-lg">
+    Start a Project 🚀
+  </a>
+
+  <br><br>
+
+  <a href="../index.html" class="text-yellow-400 underline hover:text-yellow-300">← Back to Home</a>
+</section>
+
+</main>
+
+<script>
+AOS.init({
+  once: true,
+  duration: 800,
+  easing: 'ease-in-out',
+});
+</script>
+
+</body>
+</html>

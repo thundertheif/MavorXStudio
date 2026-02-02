@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Services | Mavor Studio</title>
+<meta name="description" content="Explore Mavor Studio's premium services: Global Trade, Marketing Creatives, AI Tools, Branding, Web Development & more.">
+<meta name="keywords" content="Mavor Studio, Services, Global Trade, Marketing Creatives, AI Tools, Branding, Web Development">
+<meta name="author" content="Mavor Studio">
+
+<!-- OPEN GRAPH -->
+<meta property="og:title" content="Our Services | Mavor Studio">
+<meta property="og:description" content="Explore Mavor Studio's premium services including Global Trade, Marketing Creatives, AI Tools, Branding & Web Development.">
+<meta property="og:type" content="website">
+
+<!-- TAILWIND & FONTS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+body{
+  font-family:'Inter',sans-serif;
+  background:#050008;
+  color:#fff;
+  overflow-x:hidden;
+}
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(20px);
+  border-radius:24px;
+  padding:32px;
+  transition:.4s;
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 30px 60px rgba(255,235,59,.25);
+}
+.gradient-text{
+  background:linear-gradient(45deg,#ffeb3b,#ff9800,#f44336);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.page-enter{
+  opacity:0;
+  transform:translateY(40px);
+}
+.page-enter-active{
+  opacity:1;
+  transform:translateY(0);
+  transition:all .8s ease;
+}
+</style>
+</head>
+
+<body class="page-enter">
+
+<!-- NAVIGATION / BREADCRUMB -->
+<nav class="px-6 pt-6 text-sm text-gray-400">
+  <a href="index.html" class="hover:text-yellow-400">Home</a> /
+  <span class="text-yellow-400">Services</span>
+</nav>
+
+<!-- HERO -->
+<section class="text-center py-28 px-6">
+  <h1 class="text-5xl md:text-6xl font-black gradient-text mb-6">
+    Our Services
+  </h1>
+  <p class="max-w-3xl mx-auto text-gray-300 text-lg">
+    Explore our wide range of services designed to elevate your business — from AI tools and marketing creatives to global trade solutions and web development.
+  </p>
+</section>
+
+<!-- SERVICES GRID -->
+<section class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8 mb-24">
+  <!-- Global Trade -->
+  <a href="services/global-trade.html" class="card text-center block cursor-pointer">
+    <i class="fas fa-globe text-yellow-400 text-3xl mb-4"></i>
+    <h3 class="text-xl font-bold mb-2">Global Trade</h3>
+    <p>Import/export solutions for agro, tech & FMCG products.</p>
+  </a>
+
+  <!-- Marketing Creatives -->
+  <a href="services/marketing-creatives.html" class="card text-center block cursor-pointer">
+    <i class="fas fa-bullhorn text-yellow-400 text-3xl mb-4"></i>
+    <h3 class="text-xl font-bold mb-2">Marketing Creatives</h3>
+    <p>Social media campaigns, branding, advertising, and pitch decks.</p>
+  </a>
+
+  <!-- AI Tools -->
+  <a href="services/ai-tools.html" class="card text-center block cursor-pointer">
+    <i class="fas fa-robot text-yellow-400 text-3xl mb-4"></i>
+    <h3 class="text-xl font-bold mb-2">AI Tools</h3>
+    <p>Automation, analytics, machine learning, and AI integration.</p>
+  </a>
+
+  <!-- Branding -->
+  <a href="services/brand-strategy.html" class="card text-center block cursor-pointer">
+    <i class="fas fa-rocket text-yellow-400 text-3xl mb-4"></i>
+    <h3 class="text-xl font-bold mb-2">Brand Strategy</h3>
+    <p>Build a strong identity and market presence for your brand.</p>
+  </a>
+
+  <!-- Web Development -->
+  <a href="services/web-development.html" class="card text-center block cursor-pointer">
+    <i class="fas fa-laptop-code text-yellow-400 text-3xl mb-4"></i>
+    <h3 class="text-xl font-bold mb-2">Web Development</h3>
+    <p>Modern websites, SaaS platforms, and responsive UI/UX solutions.</p>
+  </a>
+
+  <!-- Graphic Design -->
+  <a href="services/graphicdesigns.html" class="card text-center block cursor-pointer">
+    <i class="fas fa-palette text-yellow-400 text-3xl mb-4"></i>
+    <h3 class="text-xl font-bold mb-2">Graphic Design</h3>
+    <p>Premium design for digital and print media projects.</p>
+  </a>
+</section>
+
+<!-- BACK TO HOME -->
+<section class="text-center pb-20">
+  <a href="index.html"
+     class="inline-flex items-center gap-2 text-yellow-400 font-semibold hover:text-yellow-300 transition">
+    <i class="fas fa-arrow-left"></i>
+    Back to Home
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-black/90 py-10 text-center text-gray-400">
+  <p>© 2025 Mavor Studio. All Rights Reserved.</p>
+</footer>
+
+<!-- PAGE TRANSITION SCRIPT -->
+<script>
+window.addEventListener("load",()=>{document.body.classList.add("page-enter-active");});
+</script>
+
+</body>
+</html>

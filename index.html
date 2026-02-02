@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> MavorX Studio | Creative Design & Technology Solutions</title>
+<meta name="description" content="MavorX Studio - Premium creative agency for branding, web development, SaaS, AI & global trade solutions.">
+<meta name="keywords" content="MavorX Studio, Graphic Design, Branding, Web Development, Technology Solutions, SaaS, AI">
+<meta name="author" content="MavorX Studio">
+
+<!-- OPEN GRAPH -->
+<meta property="og:title" content="MavorX Studio| Design, Technology & Trade">
+<meta property="og:description" content="Creative agency delivering premium branding, technology & AI solutions globally.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MavorX Studio">
+
+<!-- JSON-LD SCHEMA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "MavorX Studio",
+  "url": "https://www.MavorX Studio.com",
+  "description": "Creative agency delivering design, technology & global trade solutions.",
+  "sameAs": ["https://www.atirathtechnologies.com"]
+}
+</script>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+body { font-family: 'Inter', sans-serif; color:#fff; overflow-x:hidden; background:#050008; }
+a { transition:0.3s; }
+a:hover { color:#ffeb3b; }
+section{ padding:100px 5%; position:relative; z-index:2; }
+.gradient-text{ background: linear-gradient(45deg,#ffeb3b,#ff9800,#f44336); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.card{ background: rgba(255,255,255,0.08); backdrop-filter: blur(25px); border-radius: 24px; padding:36px; transition:0.4s; }
+.card:hover{ transform: translateY(-10px); box-shadow:0 40px 80px rgba(255,235,59,0.25); }
+.hero{ min-height:100vh; display:flex; justify-content:center; align-items:center; text-align:center; position:relative; overflow:hidden; }
+nav a:hover { color: #ffeb3b; }
+#legalMenu{ display:flex; flex-direction:column; align-items:flex-end; }
+#legalLinks a{ display:block; margin-top:6px; background: rgba(0,0,0,0.7); color:#ffeb3b; padding:10px 14px; border-radius:12px; text-align:right; font-weight:600; transition:0.3s;}
+#legalLinks a:hover{ background:#ffeb3b; color:black; }
+canvas#animatedBackground{ position:fixed; top:0; left:0; width:100%; height:100%; z-index:-10; }
+
+.whatsapp-float{ position:fixed; bottom:40px; right:40px; width:60px; height:60px; background:linear-gradient(135deg,#25d366,#1da851); border-radius:50%; z-index:9999; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 5px 15px rgba(0,0,0,0.3); transition:transform 0.3s; }
+.whatsapp-float:hover{ transform:scale(1.1); }
+
+.service-icon { font-size:2rem; margin-bottom:12px; color:#ffeb3b; }
+.service-card { transition:0.4s; }
+.service-card:hover { transform:translateY(-10px); box-shadow:0 20px 50px rgba(255,235,59,0.3); }
+
+/* Auth Modal */
+#authModal{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:none;justify-content:center;align-items:center;z-index:9999;}
+#authModal .modal-content{background:#111;padding:36px;border-radius:24px;width:90%;max-width:500px;text-align:center;}
+#authModal input{width:100%;margin:12px 0;padding:12px;border-radius:12px;border:1px solid #ffeb3b;background:#000;color:#fff;}
+#authModal button{padding:12px 24px;border:none;border-radius:12px;background:#ffeb3b;color:#000;font-weight:bold;cursor:pointer;margin-top:12px;}
+</style>
+</head>
+<body>
+
+<canvas id="animatedBackground"></canvas>
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-xl">
+<div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+<a href="#home" class="flex items-center gap-3">
+<img src="assets/MAVORX STUDIO.png" class="h-10">
+
+<h1 class="text-2xl font-black gradient-text">MavorX Studio</h1>
+</a>
+<div class="hidden md:flex gap-6 items-center">
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#companies">Companies</a>
+<a href="#contact">Contact</a>
+<div class="relative" id="legalMenu">
+<button id="legalToggle" class="text-white font-medium hover:text-yellow-300 transition">Legal</button>
+<div id="legalLinks" class="absolute left-0 mt-2 w-48 bg-black border border-gray-700 rounded shadow-lg hidden z-50">
+<a href="privacy-policy.html" target="_blank">Privacy Policy</a>
+<a href="terms-of-service.html" target="_blank">Terms of Service</a>
+<a href="disclaimer.html" target="_blank">Disclaimer</a>
+<a href="refund-policy.html" target="_blank">Refund Policy</a>
+</div>
+</div>
+<a href="#" onclick="openAuthModal()" class="px-4 py-2 border border-yellow-300 text-yellow-300 rounded-xl hover:bg-yellow-300 hover:text-black transition">Login / Signup</a>
+<!-- HAMBURGER -->
+<button onclick="openSettings()" class="hidden md:block text-2xl text-yellow-400">
+  <i class="fas fa-cog"></i>
+</button>
+
+</div>
+</div>
+</nav>
+<!-- SIDEBAR OVERLAY -->
+<div id="sidebarOverlay" onclick="closeSidebar()" class="fixed inset-0 bg-black/70 hidden z-50"></div>
+
+<!-- SIDEBAR -->
+<aside id="sidebar" class="fixed top-0 right-0 w-80 h-full bg-black/95 backdrop-blur-xl transform translate-x-full transition-transform duration-300 z-50 p-8 overflow-y-auto">
+  <div class="flex justify-between items-center mb-10">
+    <h2 class="text-2xl font-black gradient-text"> MavorX Studio</h2>
+    <button onclick="closeSidebar()" class="text-2xl text-yellow-400">✕</button>
+  </div>
+
+  <nav class="flex flex-col gap-6 text-lg font-semibold">
+    <a href="#home" onclick="closeSidebar()">Home</a>
+    <a href="#services" onclick="closeSidebar()">Services</a>
+    <a href="#portfolio" onclick="closeSidebar()">Portfolio</a>
+    <a href="#companies" onclick="closeSidebar()">Companies</a>
+    <a href="#contact" onclick="closeSidebar()">Contact</a>
+
+    <hr class="border-yellow-400/30">
+
+    <a href="services/graphicdesigns.html">Graphic Design</a>
+    <a href="services/web-development.html">Web Development</a>
+    <a href="services/brand-strategy.html">Brand Strategy</a>
+    <a href="services/ai-tools.html">AI Tools</a>
+    <a href="services/global-trade.html">Global Trade</a>
+
+    <hr class="border-yellow-400/30">
+  </nav>
+<<body class="bg-gray-900 text-white">
+
+  <!-- SIDEBAR -->
+  <div id="sidebar" class="fixed left-0 top-0 h-full w-20 bg-[#11101d] flex flex-col items-center py-6 shadow-lg z-40">
+    <button class="mb-6 p-3 rounded-full bg-gray-800 text-white hover:bg-gray-700 transition">
+      <i class="fas fa-home"></i>
+    </button>
+    <button class="mb-6 p-3 rounded-full bg-gray-800 text-white hover:bg-gray-700 transition">
+      <i class="fas fa-pencil-alt"></i>
+    </button>
+
+    <button onclick="openSettings()" class="mt-auto mb-6 p-3 rounded-full bg-yellow-400 text-black hover:bg-yellow-300 transition">
+      <i class="fas fa-cog"></i>
+    </button>
+  </div>
+
+  <!-- SETTINGS MODAL (keep your full modal code here) -->
+
+  <script>
+    // Keep your existing openSettings(), closeSettings(), saveSettings(), applySettings() functions
+  </script>
+
+</body>
+#
+  <!-- SETTINGS BUTTON -->
+  <button onclick="openSettings()" class="absolute bottom-6 right-6 bg-yellow-400 text-black px-4 py-3 rounded-full shadow-lg hover:bg-yellow-300 transition">
+    <i class="fas fa-cog"></i>
+  </button>
+
+  <div class="mt-12 text-sm text-gray-400">
+    © 2025 MavorX Studio
+  </div>
+</aside>
+
+<!-- SIDEBAR SETTINGS BUTTON -->
+<button onclick="openSettings()" class="absolute bottom-6 right-6 bg-yellow-400 text-black px-4 py-3 rounded-full shadow-lg hover:bg-yellow-300 transition">
+  <i class="fas fa-cog"></i>
+</button>
+
+<!-- SETTINGS MODAL -->
+<div id="settingsModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+  <div class="bg-[#0a0a1c] rounded-xl p-8 max-w-md w-full relative overflow-y-auto max-h-[90vh]">
+    <h2 class="text-2xl font-bold text-yellow-400 mb-4">Settings</h2>
+    <p class="text-gray-300 mb-6">Manage your preferences for the site experience.</p>
+
+    <!-- APPEARANCE -->
+    <div class="mb-8">
+      <h3 class="text-lg font-bold mb-4">Appearance</h3>
+      <div class="flex justify-between mb-3 items-center">
+        <span>Dark Mode</span>
+        <input type="checkbox" id="darkModeToggle" class="w-5 h-5">
+      </div>
+      <div class="flex justify-between mb-3 items-center">
+        <span>Reduce Animations</span>
+        <input type="checkbox" id="reduceMotion" class="w-5 h-5">
+      </div>
+      <div class="flex justify-between mb-3 items-center">
+        <span>High Contrast Mode</span>
+        <input type="checkbox" id="highContrast" class="w-5 h-5">
+      </div>
+    </div>
+
+    <!-- WEBSITE EFFECTS -->
+    <div class="mb-8">
+      <h3 class="text-lg font-bold mb-4">Website Effects</h3>
+      <div class="flex justify-between mb-3 items-center">
+        <span>Background Video</span>
+        <input type="checkbox" id="bgVideoToggle" class="w-5 h-5">
+      </div>
+      <div class="flex justify-between mb-3 items-center">
+        <span>Particle Animation</span>
+        <input type="checkbox" id="particlesToggle" class="w-5 h-5">
+      </div>
+      <div class="flex justify-between mb-3 items-center">
+        <span>Interactive Hover Effects</span>
+        <input type="checkbox" id="hoverEffects" class="w-5 h-5">
+      </div>
+    </div>
+
+    <!-- LANGUAGE -->
+    <div class="mb-8">
+      <h3 class="text-lg font-bold mb-4">Language</h3>
+      <select id="siteLanguage" class="w-full p-3 rounded-xl bg-black border border-yellow-400 text-white">
+        <option>English</option>
+        <option>Hindi</option>
+        <option>French</option>
+        <option>Spanish</option>
+        <option>Arabic</option>
+      </select>
+    </div>
+
+    <!-- ACCOUNT -->
+    <div class="mb-8">
+      <h3 class="text-lg font-bold mb-4">Account</h3>
+      <button class="w-full mb-3 p-3 rounded-xl bg-yellow-400 text-black font-bold">View Profile</button>
+      <button class="w-full mb-3 p-3 rounded-xl border border-yellow-400 text-yellow-400">Logout</button>
+      <button class="w-full p-3 rounded-xl bg-gray-800 text-gray-200 hover:bg-gray-700 transition">Delete Account</button>
+    </div>
+
+    <!-- DESIGN TOOL SETTINGS -->
+    <div class="mb-8">
+      <h3 class="text-lg font-bold mb-4">Design Tools</h3>
+      <div class="flex justify-between mb-3 items-center">
+        <span>Enable AI Design Suggestions</span>
+        <input type="checkbox" id="aiDesign" class="w-5 h-5">
+      </div>
+      <div class="flex justify-between mb-3 items-center">
+        <span>Show Grid Overlay</span>
+        <input type="checkbox" id="gridOverlay" class="w-5 h-5">
+      </div>
+      <div class="flex justify-between mb-3 items-center">
+        <span>Snap to Guides</span>
+        <input type="checkbox" id="snapGuides" class="w-5 h-5">
+      </div>
+      <div class="flex justify-between mb-3 items-center">
+        <span>Enable Color Palette Suggestions</span>
+        <input type="checkbox" id="colorPalette" class="w-5 h-5">
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="flex justify-end gap-4 mt-4">
+      <button onclick="closeSettings()" class="px-4 py-2 rounded bg-gray-700 text-white hover:bg-gray-600 transition">Close</button>
+      <button onclick="saveSettings()" class="px-4 py-2 rounded bg-yellow-400 text-black hover:bg-yellow-300 transition">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Open & close modal
+  function openSettings() {
+    document.getElementById('settingsModal').classList.remove('hidden');
+    document.getElementById('settingsModal').classList.add('flex');
+    document.body.style.overflow = "hidden";
+    loadSettings(); // Load stored settings when opening
+  }
+
+  function closeSettings() {
+    document.getElementById('settingsModal').classList.add('hidden');
+    document.getElementById('settingsModal').classList.remove('flex');
+    document.body.style.overflow = "auto";
+  }
+
+  // Save settings to localStorage
+  function saveSettings() {
+    const settings = {
+      darkMode: document.getElementById('darkModeToggle').checked,
+      reduceMotion: document.getElementById('reduceMotion').checked,
+      highContrast: document.getElementById('highContrast').checked,
+      bgVideo: document.getElementById('bgVideoToggle').checked,
+      particles: document.getElementById('particlesToggle').checked,
+      hoverEffects: document.getElementById('hoverEffects').checked,
+      aiDesign: document.getElementById('aiDesign').checked,
+      gridOverlay: document.getElementById('gridOverlay').checked,
+      snapGuides: document.getElementById('snapGuides').checked,
+      colorPalette: document.getElementById('colorPalette').checked,
+      language: document.getElementById('siteLanguage').value
+    };
+    localStorage.setItem('siteSettings', JSON.stringify(settings));
+    applySettings(); // Apply immediately
+    alert('Settings saved!');
+    closeSettings();
+  }
+
+  // Load settings from localStorage
+  function loadSettings() {
+    const saved = JSON.parse(localStorage.getItem('siteSettings'));
+    if (!saved) return;
+    document.getElementById('darkModeToggle').checked = saved.darkMode;
+    document.getElementById('reduceMotion').checked = saved.reduceMotion;
+    document.getElementById('highContrast').checked = saved.highContrast;
+    document.getElementById('bgVideoToggle').checked = saved.bgVideo;
+    document.getElementById('particlesToggle').checked = saved.particles;
+    document.getElementById('hoverEffects').checked = saved.hoverEffects;
+    document.getElementById('aiDesign').checked = saved.aiDesign;
+    document.getElementById('gridOverlay').checked = saved.gridOverlay;
+    document.getElementById('snapGuides').checked = saved.snapGuides;
+    document.getElementById('colorPalette').checked = saved.colorPalette;
+    document.getElementById('siteLanguage').value = saved.language;
+  }
+
+  // Apply settings immediately to site
+  function applySettings() {
+    const s = JSON.parse(localStorage.getItem('siteSettings'));
+    if (!s) return;
+
+    document.body.classList.toggle('dark', s.darkMode);
+    document.body.classList.toggle('reduce-motion', s.reduceMotion);
+    document.body.classList.toggle('high-contrast', s.highContrast);
+
+    // Video & particles toggles (assumes you have functions controlling them)
+    document.querySelectorAll('video').forEach(v => v.style.display = s.bgVideo ? 'block' : 'none');
+    const particleCanvas = document.getElementById('animatedBackground');
+    if (particleCanvas) particleCanvas.style.display = s.particles ? 'block' : 'none';
+
+    // Add any hover effect, grid overlay, AI tools, etc. based on saved settings
+    // Example:
+    document.body.classList.toggle('hover-effects', s.hoverEffects);
+    document.body.classList.toggle('grid-overlay', s.gridOverlay);
+    document.body.classList.toggle('snap-guides', s.snapGuides);
+    document.body.classList.toggle('color-palette', s.colorPalette);
+
+    // Language could be applied via i18n or just stored
+    console.log("Site language set to:", s.language);
+  }
+
+  // Apply settings on page load
+  window.addEventListener('DOMContentLoaded', applySettings);
+</script>
+
+<!-- HERO -->
+<section id="home" class="hero text-center relative">
+    <!-- VIDEO BACKGROUND -->
+  <div class="absolute inset-0 overflow-hidden">
+    <video autoplay muted loop playsinline class="w-full h-full object-cover">
+      <source src="assets/hero-video.mp4" type="video/mp4">
+      <img src="assets/web-designs.png" alt="MavorX Studio">
+    </video>
+    <div class="absolute inset-0 bg-black/60"></div>
+  </div>
+<!-- LOGO BACKGROUND (WATERMARK) -->
+  <div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+    <img
+      src="assets/MAVORX%20STUDIO.png"
+      alt="MavorX Studio Logo Background"
+      class="w-[540px] md:w-[780px] opacity-50 select-none"
+    />
+  </div>
+<div class="absolute inset-0 overflow-hidden rounded-xl">
+<video autoplay muted loop playsinline class="w-full h-full object-cover">
+<source src="assets/hero-video.mp4" type="video/mp4">
+<img src="assets/web-designs.png" alt="MavorX Studio">
+</video>
+<div class="absolute inset-0 bg-black/50"></div>
+</div>
+<div class="relative z-10 px-6">
+<h1 class="text-5xl md:text-6xl font-black text-yellow-400 mb-4">WELCOME TO MAVORX STUDIO</h1>
+<p class="text-gray-300 text-lg md:text-xl mb-6">Creative Branding, Design & Technology Solutions</p>
+<button onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" class="px-6 py-3 bg-yellow-400 text-black font-bold rounded-xl hover:bg-yellow-300 transition">Explore Services</button>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<h2 class="text-4xl font-bold gradient-text text-center mb-12">Our Services</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+<!-- Graphic Design -->
+<a href="services/graphicdesigns.html"
+   class="card service-card text-center cursor-pointer block">
+  <i class="fas fa-palette service-icon"></i>
+  <h3 class="font-bold text-xl mb-2">Graphic Design</h3>
+  <p>Premium design for brands, print and digital media.</p>
+</a>
+<!-- Web Development -->
+<a href="services/web-development.html"
+   class="card service-card text-center cursor-pointer block">
+  <i class="fas fa-laptop-code service-icon"></i>
+  <h3 class="font-bold text-xl mb-2">Web Development</h3>
+  <p>Modern websites and SaaS applications with responsive UI/UX.</p>
+</a>
+<!-- Brand Strategy -->
+<a href="services/brand-strategy.html"
+   class="card service-card text-center cursor-pointer block">
+  <i class="fas fa-rocket service-icon"></i>
+  <h3 class="font-bold text-xl mb-2">Brand Strategy</h3>
+  <p>Build a strong brand identity & marketing presence.</p>
+</a>
+<!-- Global Trade -->
+<a href="services/global-trade.html"
+   class="card service-card text-center cursor-pointer block">
+  <i class="fas fa-globe service-icon"></i>
+  <h3 class="font-bold text-xl mb-2">Global Trade</h3>
+  <p>Import/export solutions for agro, tech & FMCG products.</p>
+</a>
+<!-- Marketing Creatives -->
+<a href="services/marketing-creatives.html"
+   class="card service-card text-center cursor-pointer block">
+  <i class="fas fa-bullhorn service-icon"></i>
+  <h3 class="font-bold text-xl mb-2">Marketing Creatives</h3>
+  <p>Social media, ad campaigns, pitch decks & branding assets.</p>
+</a>
+<!-- AI Tools -->
+<a href="services/ai-tools.html"
+   class="card service-card text-center cursor-pointer block">
+  <i class="fas fa-robot service-icon"></i>
+  <h3 class="font-bold text-xl mb-2">AI Tools</h3>
+  <p>Integrating AI solutions for smarter business decisions.</p>
+</a>
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section bg-black/80 py-20">
+<div class="max-w-7xl mx-auto text-center">
+<h2 class="text-4xl font-bold gradient-text mb-4">Portfolio</h2>
+<p class="text-gray-300 max-w-3xl mx-auto mb-12">Creative projects and technology solutions delivered worldwide.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+<div class="card p-6 text-center hover:scale-105 transition">
+<img src="assets/branding projects.jpeg" class="rounded-xl mb-4 w-full h-48 object-cover">
+<h3 class="text-xl font-bold gradient-text mb-2">Branding Projects</h3>
+<p>Logo design, identity systems & corporate branding.</p>
+</div>
+<div class="card p-6 text-center hover:scale-105 transition">
+<img src="assets/web&tech.jpeg" class="rounded-xl mb-4 w-full h-48 object-cover">
+<h3 class="text-xl font-bold gradient-text mb-2">Web & Technology</h3>
+<p>Websites, SaaS platforms & AI-powered tools.</p>
+</div>
+<div class="card p-6 text-center hover:scale-105 transition">
+<img src="assets/marketing ceatives.png" class="rounded-xl mb-4 w-full h-48 object-cover">
+<h3 class="text-xl font-bold gradient-text mb-2">Marketing Creatives</h3>
+<p>Digital ads, social media campaigns & creative assets.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- COMPANIES / CLIENTS -->
+<section id="companies" class="section py-20 bg-black/70 text-center">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-4xl font-bold gradient-text mb-8">Our Clients & Partners</h2>
+    <p class="text-gray-300 mb-12 max-w-3xl mx-auto">
+      Trusted by global brands and enterprises across industries.
+    </p>
+    <div class="flex flex-wrap justify-center items-center gap-12">
+      <!-- Add your client logos here -->
+      <img src="assets/client1.png" alt="Client 1" class="h-16 grayscale hover:grayscale-0 transition duration-300">
+      <img src="assets/client2.png" alt="Client 2" class="h-16 grayscale hover:grayscale-0 transition duration-300">
+      <img src="assets/client3.png" alt="Client 3" class="h-16 grayscale hover:grayscale-0 transition duration-300">
+      <img src="assets/client4.png" alt="Client 4" class="h-16 grayscale hover:grayscale-0 transition duration-300">
+      <img src="assets/partner1.png" alt="Partner 1" class="h-16 grayscale hover:grayscale-0 transition duration-300">
+      <img src="assets/partner2.png" alt="Partner 2" class="h-16 grayscale hover:grayscale-0 transition duration-300">
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact" class="section py-20 bg-black/80 text-white">
+<div class="max-w-4xl mx-auto text-center">
+<h2 class="text-4xl font-bold gradient-text mb-6">Contact Us</h2>
+<p class="text-gray-300 mb-12">Let's build your brand or technology platform together.</p>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<input type="text" placeholder="Full Name" class="p-4 rounded-xl bg-black/50 border border-yellow-300 text-white col-span-2">
+<input type="email" placeholder="Email" class="p-4 rounded-xl bg-black/50 border border-yellow-300 text-white">
+<input type="text" placeholder="Mobile Number" class="p-4 rounded-xl bg-black/50 border border-yellow-300 text-white">
+<textarea placeholder="Message" rows="4" class="p-4 rounded-xl bg-black/50 border border-yellow-300 text-white col-span-2"></textarea>
+<button class="col-span-2 px-6 py-4 bg-yellow-400 text-black font-bold rounded-xl hover:bg-yellow-300 transition">Send Message 🚀</button>
+</form>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-black/90 text-gray-300 py-10 text-center">
+<p>© 2025MavorX Studio. All Rights Reserved.</p>
+<p>
+<a href="privacy-policy.html" class="hover:text-yellow-300">Privacy Policy</a> •
+<a href="terms-of-service.html" class="hover:text-yellow-300">Terms of Service</a> •
+<a href="disclaimer.html" class="hover:text-yellow-300">Disclaimer</a>
+</p>
+<p>Creative & technology solutions for global brands, startups & enterprises.</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/916304143479" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+<i class="fab fa-whatsapp text-white text-2xl"></i>
+</a>
+
+<!-- AUTH MODAL -->
+<div id="authModal">
+<div class="modal-content">
+<h2 class="text-2xl font-bold mb-4">Login / Signup</h2>
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button onclick="closeAuthModal()">Login / Signup</button>
+<p class="mt-4 text-gray-400 text-sm">By continuing you agree to our Terms of Service.</p>
+</div>
+</div>
+
+<!-- JS FUNCTIONS -->
+<script>
+function openSidebar(){
+  document.getElementById('sidebar').classList.remove('translate-x-full');
+  document.getElementById('sidebarOverlay').classList.remove('hidden');
+  document.body.style.overflow="hidden";
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.add('translate-x-full');
+  document.getElementById('sidebarOverlay').classList.add('hidden');
+  document.body.style.overflow="auto";
+}
+function openSettings(){
+  document.getElementById('settingsModal').classList.remove('hidden');
+  document.getElementById('settingsModal').classList.add('flex');
+  document.body.style.overflow="hidden";
+}
+function closeSettings(){
+  document.getElementById('settingsModal').classList.add('hidden');
+  document.getElementById('settingsModal').classList.remove('flex');
+  document.body.style.overflow="auto";
+}
+</script>
+
+
+  <div class="mt-12 text-sm text-gray-400">
+    © 2025 MavorX Studio
+  </div>
+
+<!-- JS -->
+<script>
+window.addEventListener("scroll",()=>{document.querySelector("nav").classList.toggle("bg-black/90",window.scrollY>50);});
+const legalToggle=document.getElementById('legalToggle');
+const legalLinks=document.getElementById('legalLinks');
+legalToggle.addEventListener('click',e=>{e.stopPropagation(); legalLinks.classList.toggle('hidden');});
+window.addEventListener('click',e=>{if(!document.getElementById('legalMenu').contains(e.target)) legalLinks.classList.add('hidden');});
+const authModal=document.getElementById('authModal');
+function openAuthModal(){authModal.classList.remove('hidden'); authModal.classList.add('flex'); document.body.style.overflow="hidden";}
+function closeAuthModal(){authModal.classList.add('hidden'); authModal.classList.remove('flex'); document.body.style.overflow="auto";}
+</script>
+<script>
+function openSettings() {
+  document.getElementById('settingsModal').classList.remove('hidden');
+  document.getElementById('settingsModal').classList.add('flex');
+  document.body.style.overflow = "hidden";
+}
+
+function closeSettings() {
+  document.getElementById('settingsModal').classList.add('hidden');
+  document.getElementById('settingsModal').classList.remove('flex');
+  document.body.style.overflow = "auto";
+}
+</script>
+
+<!-- PARTICLE BACKGROUND -->
+<script>
+const canvas=document.getElementById('animatedBackground');const ctx=canvas.getContext('2d');function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}window.addEventListener('resize',resizeCanvas);resizeCanvas();
+class Particle{constructor(){this.reset();}reset(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.size=Math.random()*3+1.5;this.speedX=(Math.random()-0.5)*0.6;this.speedY=(Math.random()-0.5)*0.6;this.angle=Math.random()*Math.PI*2;this.color=`hsla(${Math.random()*50+40},100%,60%,${Math.random()*0.5+0.4})`;this.orbitalSpeed=(Math.random()-0.5)*0.01;this.trail=[];}update(){this.trail.push({x:this.x,y:this.y});if(this.trail.length>8)this.trail.shift();this.x+=this.speedX+Math.sin(this.angle)*0.5;this.y+=this.speedY+Math.cos(this.angle)*0.5;this.angle+=this.orbitalSpeed;if(this.x>canvas.width)this.x=0;if(this.x<0)this.x=canvas.width;if(this.y>canvas.height)this.y=0;if(this.y<0)this.y=canvas.height;}draw(){for(let i=0;i<this.trail.length;i++){const p=this.trail[i];const alpha=i/this.trail.length;ctx.fillStyle=`hsla(45,100%,60%,${alpha*0.5})`;ctx.beginPath();ctx.arc(p.x,p.y,this.size*(alpha+0.5),0,Math.PI*2);ctx.fill();}ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fillStyle=this.color;ctx.fill();}}
+class Orb{constructor(){this.reset();}reset(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.size=Math.random()*40+30;this.color=`hsla(${Math.random()*50+40},100%,50%,0.1)`;this.speedX=(Math.random()-0.5)*0.2;this.speedY=(Math.random()-0.5)*0.2;}update(){this.x+=this.speedX;this.y+=this.speedY;if(this.x>canvas.width)this.x=0;if(this.x<0)this.x=canvas.width;if(this.y>canvas.height)this.y=0;if(this.y<0)this.y=canvas.height;}draw(){const g=ctx.createRadialGradient(this.x,this.y,0,this.x,this.y,this.size);g.addColorStop(0,this.color);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();}}
+const particles=[];for(let i=0;i<120;i++)particles.push(new Particle());const orbs=[];for(let i=0;i<6;i++)orbs.push(new Orb());
+function drawConnections(){for(let i=0;i<particles.length;i++){for(let j=i+1;j<particles.length;j++){const dx=particles[i].x-particles[j].x;const dy=particles[i].y-particles[j].y;const dist=Math.sqrt(dx*dx+dy*dy);if(dist<100){ctx.strokeStyle=`rgba(255,235,59,${1-dist/100})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.stroke();}}}}
+function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);orbs.forEach(o=>{o.update();o.draw();});particles.forEach(p=>{p.update();p.draw();});drawConnections();requestAnimationFrame(animate);}
+animate();
+</script>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

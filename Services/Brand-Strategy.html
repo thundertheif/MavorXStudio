@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Brand Strategy Services | Mavor Studio</title>
+<meta name="description" content="Strategic brand building services by Mavor Studio. We define brand identity, positioning, voice and visual direction to grow businesses.">
+<meta name="keywords" content="Brand Strategy, Branding, Brand Identity, Brand Positioning, Mavor Studio">
+<meta name="author" content="Mavor Studio">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<!-- SEO SCHEMA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Brand Strategy",
+  "provider": {
+    "@type": "Organization",
+    "name": "Mavor Studio",
+    "url": "https://www.mavorstudio.com"
+  },
+  "areaServed": "Worldwide",
+  "description": "Brand strategy services including identity creation, positioning, brand voice and visual direction."
+}
+</script>
+
+<!-- Breadcrumb -->
+<nav class="px-6 pt-6 text-sm text-gray-400">
+  <a href="/" class="hover:text-yellow-400">Home</a> /
+  <a href="/#services" class="hover:text-yellow-400">Services</a> /
+  <span class="text-yellow-400">Brand Strategy</span>
+</nav>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "/" },
+    { "@type": "ListItem", "position": 2, "name": "Services", "item": "/#services" },
+    { "@type": "ListItem", "position": 3, "name": "Brand Strategy" }
+  ]
+}
+</script>
+<section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
+
+  <!-- Video -->
+  <video autoplay muted loop playsinline
+    class="absolute inset-0 w-full h-full object-cover hero-video">
+    <source src="/assets/brand-bg.mp4" type="video/mp4">
+  </video>
+
+  <!-- Overlay -->
+  <div class="hero-overlay"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-4xl px-6">
+    <span class="inline-block mb-5 px-5 py-2 rounded-full bg-yellow-400/10 text-yellow-300 text-sm font-semibold tracking-wide hero-sub">
+  Strategic Brand Building
+</span>
+
+<h1 class="text-6xl md:text-7xl font-black leading-tight gradient-text mb-6 hero-title">
+  Brands Built<br class="hidden md:block">
+  for Recognition & Growth
+</h1>
+
+<p class="max-w-2xl mx-auto text-xl text-gray-300 mb-10 hero-sub">
+  We define positioning, identity, and messaging systems that help brands
+  stand out, connect emotionally, and scale globally.
+</p>
+
+<div class="flex flex-col sm:flex-row justify-center gap-4 hero-sub">
+  <a href="/#contact"
+     class="px-10 py-5 bg-yellow-400 text-black font-extrabold rounded-2xl hover:bg-yellow-300 transition">
+    Book Free Strategy Call
+  </a>
+
+  <a href="/#services"
+     class="px-10 py-5 border border-white/20 rounded-2xl text-white hover:bg-white/10 transition">
+    View Our Process
+  </a>
+</div>
+
+  </div>
+.section-glass{
+  background:linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.03),
+    rgba(255,255,255,0.01)
+  );
+  border-top:1px solid rgba(255,255,255,0.06);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+</section>
+
+<script>
+const heroVideo = document.querySelector(".hero-video");
+
+window.addEventListener("scroll",()=>{
+  if(!heroVideo) return;
+  const y = window.scrollY * 0.08;
+  heroVideo.style.transform = `scale(1.12) translateY(${y}px)`;
+});
+</script>
+
+<style>
+/* ===============================
+   GLOBAL PROFESSIONAL BACKGROUND
+================================ */
+
+body{
+  font-family:'Inter',sans-serif;
+  color:#fff;
+  overflow-x:hidden;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(255,193,7,0.12), transparent 40%),
+    radial-gradient(800px 500px at 90% 10%, rgba(244,67,54,0.12), transparent 45%),
+    linear-gradient(180deg,#040008 0%, #07000d 40%, #020003 100%);
+}
+
+/* Animated ambient glow */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(600px 400px at 20% 30%, rgba(255,235,59,.08), transparent 60%),
+    radial-gradient(700px 500px at 80% 70%, rgba(255,87,34,.08), transparent 65%);
+  animation: floatGlow 20s linear infinite;
+  pointer-events:none;
+  z-index:-1;
+}
+
+@keyframes floatGlow{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-40px)}
+  100%{transform:translateY(0)}
+}
+
+/* Film grain / noise texture */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* ===============================
+   HERO VIDEO ENHANCEMENT
+================================ */
+
+.hero-video{
+  filter:
+    contrast(110%)
+    saturate(120%)
+    brightness(70%)
+    blur(0.5px);
+  transform:scale(1.08);
+}
+
+/* Cinematic overlay */
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,.75), rgba(0,0,0,.35), rgba(0,0,0,.9));
+  z-index:1;
+}
+
+.page-enter{
+  opacity:0;
+  transform:translateY(40px);
+}
+.page-enter-active{
+  opacity:1;
+  transform:translateY(0);
+  transition:all .8s ease;
+}
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(20px);
+  border-radius:24px;
+  padding:32px;
+  transition:.4s;
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 30px 60px rgba(255,193,7,.25);
+}
+.gradient-text{
+  background:linear-gradient(45deg,#ffeb3b,#ff9800,#f44336);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+</style>
+</head>
+
+<body class="page-enter">
+<style>
+/* ===============================
+   HERO BACKGROUND ANIMATIONS
+================================ */
+
+/* Video slow cinematic motion */
+.hero-video{
+  animation: heroFloat 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes heroFloat{
+  0%   { transform: scale(1.08) translateY(0); }
+  50%  { transform: scale(1.12) translateY(-20px); }
+  100% { transform: scale(1.08) translateY(0); }
+}
+
+/* Moving light sweep overlay */
+.hero-overlay::after{
+  content:"";
+  position:absolute;
+  inset:-40%;
+  background:linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255,193,7,.12),
+    transparent 70%
+  );
+  animation: lightSweep 12s linear infinite;
+}
+
+@keyframes lightSweep{
+  0%   { transform:translateX(-30%) translateY(30%); }
+  100% { transform:translateX(30%) translateY(-30%); }
+}
+
+/* Hero text entrance animation */
+.hero-title{
+  animation: heroText 1.2s ease-out both;
+}
+
+.hero-sub{
+  animation: heroText 1.2s ease-out .2s both;
+}
+
+@keyframes heroText{
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+</style>
+<!-- Hero -->
+<section class="text-center py-28 px-6 reveal">
+  <h1 class="text-5xl md:text-6xl font-black gradient-text mb-6">
+    Brand Strategy
+  </h1>
+  <p class="max-w-3xl mx-auto text-gray-300 text-lg">
+    We build brands with purpose, clarity and consistency — creating
+    strong emotional connections that drive long-term growth.
+  </p>
+</section>
+
+<!-- Why Brand Strategy -->
+<section class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+  <div class="card text-center revveal">
+    <i class="fas fa-bullseye text-yellow-400 text-3xl mb-4"></i>
+    <h3 class="text-xl font-bold mb-2">Clear Positioning</h3>
+    <p>Define what makes your brand unique in a crowded market.</p>
+  </div>
+
+  <div class="card text-center">
+    <i class="fas fa-heart text-yellow-400 text-3xl mb-4"></i>
+    <h3 class="text-xl font-bold mb-2">Emotional Connection</h3>
+    <p>Create meaningful brand experiences customers trust.</p>
+  </div>
+
+  <div class="card text-center">
+    <i class="fas fa-chart-line text-yellow-400 text-3xl mb-4"></i>
+    <h3 class="text-xl font-bold mb-2">Business Growth</h3>
+    <p>Strategic branding that supports scalability and revenue.</p>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="strategy-process" class="py-24 px-6 max-w-7xl mx-auto">
+  <h2 class="text-4xl font-bold gradient-text text-center mb-16">
+    Our Brand Strategy Process
+  </h2>
+  <a href="#strategy-process"
+   class="px-10 py-5 border border-white/20 rounded-2xl text-white hover:bg-white/10 transition">
+  View Our Process
+  </a>
+
+  <div class="grid md:grid-cols-4 gap-8">
+    <div class="card">
+      <h3 class="font-bold mb-2">Research & Discovery</h3>
+      <p>Market research, competitor analysis and audience insights.</p>
+    </div>
+    <div class="card">
+      <h3 class="font-bold mb-2">Brand Positioning</h3>
+      <p>Defining mission, vision, values and brand personality.</p>
+    </div>
+    <div class="card">
+      <h3 class="font-bold mb-2">Identity & Voice</h3>
+      <p>Crafting brand tone, messaging and visual direction.</p>
+    </div>
+    <div class="card">
+      <h3 class="font-bold mb-2">Execution & Alignment</h3>
+      <p>Ensuring consistency across digital and offline channels.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="py-24 px-6 max-w-7xl mx-auto">
+  <h2 class="text-4xl font-bold gradient-text text-center mb-16">
+    Brand Strategy Services
+  </h2>
+
+  <div class="grid md:grid-cols-3 gap-8">
+    <div class="card">
+      <h3 class="font-bold mb-2">Brand Identity</h3>
+      <p>Logo systems, color palettes and typography foundations.</p>
+    </div>
+    <div class="card">
+      <h3 class="font-bold mb-2">Brand Messaging</h3>
+      <p>Taglines, tone of voice and communication frameworks.</p>
+    </div>
+    <div class="card">
+      <h3 class="font-bold mb-2">Brand Guidelines</h3>
+      <p>Comprehensive brand books for consistency.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="text-center py-24 px-6">
+  <h2 class="text-4xl font-bold mb-6">Build a Powerful Brand</h2>
+  <p class="text-gray-300 mb-8">
+    Let’s define your brand’s story and future.
+  </p>
+  <a href="/index.html#contact"
+   class="px-10 py-5 bg-yellow-400 text-black font-extrabold rounded-2xl hover:bg-yellow-300 transition">
+  Book Free Strategy Call
+</a>
+
+</section>
+<!-- BACK TO HOME -->
+<section class="text-center pb-20">
+  <a href="../index.html"
+     class="inline-flex items-center gap-2 text-yellow-400 font-semibold hover:text-yellow-300 transition">
+    <i class="fas fa-arrow-left"></i>
+    Back to Home
+  </a>
+</section>
+
+<!-- Footer -->
+<footer class="bg-black/90 py-10 text-center text-gray-400">
+  <p>© 2025 Mavor Studio. All Rights Reserved.</p>
+</footer>
+
+<script>
+window.addEventListener("load",()=>{
+  document.body.classList.add("page-enter-active");
+});
+</script>
+<!-- FLOATING BACK BUTTON -->
+<a href="../index.html"
+   class="fixed bottom-6 left-6 bg-yellow-400 text-black px-4 py-3 rounded-full shadow-lg hover:bg-yellow-300 transition z-50">
+  <i class="fas fa-arrow-left"></i>
+</a>
+
+</body>
+</html>
